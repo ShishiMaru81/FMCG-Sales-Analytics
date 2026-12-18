@@ -1,0 +1,25 @@
+Sales BDT = SUM(Fact[Revenue])
+
+Target BDT = SUM(Fact[Target])
+
+Variance BDT = [Sales BDT] - [Target BDT]
+
+Attainment = DIVIDE([Sales BDT],[Target BDT])
+
+Reach = DIVIDE(COUNTROWS(FILTER(Fact,Fact[Visits]>0)),COUNTROWS(Fact))
+
+Buyers = CALCULATE(DISTINCTCOUNT(Fact[Outlet]),Fact[Active]=1)
+
+Cases per buyer = DIVIDE(SUM(Fact[Cases]),[Buyers])
+
+Missing frequency = SUM(Fact[Missing])
+
+Sales spikes = SUM(Fact[Spike])
+
+Abnormal calls = SUM(Fact[Abnormal])
+
+Reps = DISTINCTCOUNT(Fact[Rep])
+
+Span of control = DIVIDE([Reps],DISTINCTCOUNT(Fact[Supervisor]))
+
+Distributor payout = SUMX(SUMMARIZE(Fact,Fact[Month],Fact[Distributor]),VAR V = [Sales BDT] VAR T = [Target BDT] RETURN V * SWITCH(TRUE(),V * 100 >= 105 * T,0.02,V >= T,0.01,0))
